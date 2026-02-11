@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<title>CSS Grid Areas</title>
+
+<style>
+/* Main grid layout */
+.layout{
+display:grid;
+gap:10px;
+padding:10px;
+min-height:100vh;
+
+/* Two columns */
+grid-template-columns: 200px 1fr;
+
+/* Grid areas */
+grid-template-areas:
+"header header"
+"menu content"
+"ads content"
+"footer footer";
+}
+
+/* Assign areas */
+header{grid-area:header; background:lightblue; padding:20px;}
+nav{grid-area:menu; background:lightgreen; padding:20px;}
+main{grid-area:content; background:peachpuff; padding:20px;}
+aside{grid-area:ads; background:lavender; padding:20px;}
+footer{grid-area:footer; background:lightgray; padding:20px;}
+
+/* Mobile layout */
+@media (max-width:700px){
+.layout{
+grid-template-columns:1fr;
+grid-template-areas:
+"header"
+"menu"
+"content"
+"ads"
+"footer";
+}
+}
+</style>
+</head>
+
+<body>
+<div class="layout">
+<header>Header</header>
+
+<nav>
+<strong>Menu</strong>
+<p>Home<br>About<br>Contact</p>
+</nav>
+
+<main>
+<h2>Reflection: TikZ vs CSS Grid</h2>
+
+<p>
+Graph theory is the study of graphs: a graph is made of a node (vertex) and a connection (edge) between nodes. Graphs describe how things are linked,which is basically their structure.
+</p>
+
+<p>
+In TikZ, each box is a node and each line is a connection (for example: School => Class => Student). In CSS Grid, each named region (header, menu, content, ads, footer) acts like a node, and the way regions are placed next to each other shows how the layout connects. Both systems start with relationships, then turn that structure into a visual layout.
+</p>
+</main>
+
+<aside>
+<strong>Ads</strong>
+<p>Ad 1<br>Ad 2</p>
+</aside>
+
+<footer>Footer</footer>
+</div>
+</body>
+</html>
